@@ -148,11 +148,36 @@
     $("pronto-apelido").textContent = status.nickname;
     $("pronto-email").textContent = email;
     $("pronto-versao").textContent = "Aceite registrado em " + new Date(status.accepted_at).toLocaleString("pt-BR") + " · Termos " + status.terms_version + " · Privacidade " + status.privacy_version;
+    ligaAbrir(((s.user.app_metadata || {}).providers || []).indexOf("google") >= 0);
     mostra("pronto");
   }
 
+  // "Abrir o jogo": chama o app pelo link dele. O link NÃO leva senha nem sessão (qualquer app poderia registrar o
+  // mesmo link e roubá-las): ele só avisa o jogo, que entra na conta pelo login dele mesmo (Google, um toque).
+  // Android/Chrome: link "intent" com volta para a parte de baixar se o jogo não estiver instalado ou for antigo.
+  // Outros (computador): link direto e, se a página continuar na frente, mostra o aviso de instalar.
+  function ligaAbrir(comGoogle) {
+    var b = $("b-abrir"), q = "conta=1" + (comGoogle ? "&entrar=google" : "");
+    var android = /Android/i.test(navigator.userAgent) && /Chrome\//.test(navigator.userAgent);
+    if (android) {
+      b.href = "intent://auth?" + q + "#Intent;scheme=projectstrike;package=" + cfg.androidPackage +
+        ";S.browser_fallback_url=" + encodeURIComponent(location.origin + "/?semjogo=1") + ";end";
+      b.onclick = null;
+    } else {
+      b.href = cfg.appScheme + "?" + q;
+      b.onclick = function () {
+        setTimeout(function () { if (document.visibilityState === "visible" && document.hasFocus()) $("abrir-nota").hidden = false; }, 1800);
+      };
+    }
+  }
+
   async function inicio() {
-    $("b-abrir").href = cfg.appScheme + "?conta=1";
+    ligaAbrir(false);
+    if (new URLSearchParams(location.search).get("semjogo") === "1") {
+      history.replaceState(null, "", location.pathname);
+      var nota = $("abrir-nota");
+      if (nota) { nota.hidden = false; nota.scrollIntoView({ block: "center" }); }
+    }
     // Erro devolvido pelo login (ex.: o usuário cancelou no Google). Limpa a URL para não repetir ao recarregar.
     var q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.replace(/^#/, ""));
     var erroUrl = q.get("error_code") || h.get("error_code") || q.get("error") || h.get("error");

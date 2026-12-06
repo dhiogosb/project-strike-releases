@@ -5,5 +5,6 @@ window.PS = {
   // Usadas só se o banco não responder; a versão em vigor vem da tabela legal_versions.
   fallback: { termos: "2026-12-06-teste", privacidade: "2026-12-06-teste" },
   appScheme: "projectstrike://auth",
+  androidPackage: "com.projectstrike.mvp",
   releases: "https://github.com/dhiogosb/project-strike-releases/releases/latest"
 };
