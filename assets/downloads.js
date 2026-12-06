@@ -17,12 +17,19 @@
     for (var i = 0; i < bons.length; i++) if (preferidos && preferidos.test(bons[i].name)) return bons[i];
     return bons[0] || null;
   }
-  function liga(id, infoId, asset, rotulo) {
+  // SHA-256 que o próprio GitHub calcula para cada arquivo da release (campo "digest"); é o mesmo do SHA256SUMS.txt.
+  function soma(asset) {
+    var m = /^sha256:([0-9a-f]{64})$/.exec(asset && typeof asset.digest === "string" ? asset.digest : "");
+    return m ? m[1] : "";
+  }
+  function liga(id, infoId, asset, rotulo, somaId) {
     var el = $(id);
     if (!el || !asset) return;
     el.href = asset.browser_download_url;
     el.removeAttribute("aria-disabled");
     if ($(infoId)) $(infoId).textContent = rotulo + " · " + mb(asset.size);
+    var s = soma(asset);
+    if (s && $(somaId)) { $(somaId).textContent = asset.name + "  SHA-256 " + s; $(somaId).hidden = false; }
   }
   if (cfg.releases) ["dl-android", "dl-pc", "b-baixar"].forEach(function (id) { if ($(id)) $(id).href = cfg.releases; });
   var pc = $("dl-pc");
@@ -33,8 +40,8 @@
       var assets = Array.isArray(rel.assets) ? rel.assets : [];
       var apk = escolhe(assets, ".apk");
       var zip = escolhe(assets, ".zip", /windows|win|pc/i);
-      liga("dl-android", "dl-android-info", apk, "Android · APK");
-      liga("dl-pc", "dl-pc-info", zip, "Windows · ZIP");
+      liga("dl-android", "dl-android-info", apk, "Android · APK", "dl-soma-apk");
+      liga("dl-pc", "dl-pc-info", zip, "Windows · ZIP", "dl-soma-zip");
       if (apk && $("b-baixar")) $("b-baixar").href = apk.browser_download_url;
       var tag = typeof rel.tag_name === "string" && /^[A-Za-z0-9._-]{1,24}$/.test(rel.tag_name) ? rel.tag_name : "";
       var quando = rel.published_at ? new Date(rel.published_at) : null;

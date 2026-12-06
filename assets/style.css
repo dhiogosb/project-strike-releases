@@ -128,3 +128,6 @@ footer a { color: var(--dim); }
 @media (prefers-reduced-motion: no-preference) { button, .botao { transition: filter .12s; } }
 [data-m="10"] { margin: 10px 0 0; } [data-m="12"] { margin: 12px 0 0; } [data-m="14"] { margin: 14px 0 0; }
 [data-m="nota"] { margin: 16px 0 0; font-size: 14px; } [data-m="versao"] { margin: 8px 0 14px; }
+.somas { font-size: 13px; color: var(--dim); text-shadow: 0 1px 6px #000; margin-top: 4px; }
+.somas summary { cursor: pointer; }
+.somas .versao { margin: 6px 0 0; color: var(--text); opacity: .85; background: rgba(11,13,18,.72); padding: 6px 8px; }
