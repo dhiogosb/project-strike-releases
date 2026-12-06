@@ -41,7 +41,9 @@
       var apk = escolhe(assets, ".apk");
       var zip = escolhe(assets, ".zip", /windows|win|pc/i);
       liga("dl-android", "dl-android-info", apk, "Android · APK", "dl-soma-apk");
-      liga("dl-pc", "dl-pc-info", zip, "Windows · ZIP", "dl-soma-zip");
+      // Computador: prefere o instalador (-Setup.exe); sem ele, fica o zip.
+      var inst = escolhe(assets.filter(function (x) { return /-Setup\.exe$/i.test(x.name || ""); }), ".exe");
+      liga("dl-pc", "dl-pc-info", inst || zip, inst ? "Windows · Instalador" : "Windows · ZIP", "dl-soma-zip");
       if (apk && $("b-baixar")) $("b-baixar").href = apk.browser_download_url;
       var tag = typeof rel.tag_name === "string" && /^[A-Za-z0-9._-]{1,24}$/.test(rel.tag_name) ? rel.tag_name : "";
       var quando = rel.published_at ? new Date(rel.published_at) : null;
