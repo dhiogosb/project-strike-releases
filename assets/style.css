@@ -167,7 +167,7 @@ h3 { font: 700 20px/1.2 var(--cond); letter-spacing: .05em; text-transform: uppe
 .tempo b { font: 700 19px/1.3 var(--cond); letter-spacing: .05em; text-transform: uppercase; color: var(--amber); }
 .acoes { margin-top: 20px; max-width: 340px; }
 /* links para as seções, na página inicial */
-.secoes { width: min(1120px, 100% - 32px); margin: 0 auto 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.secoes { width: min(1120px, 100% - 32px); margin: 0 auto 48px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 @media (max-width: 940px) { .secoes { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(560px, 100% - 32px); } }
 .secoes a { display: block; padding: 14px 14px 12px; background: rgba(13,16,22,.93); border: 1px solid var(--line); border-top: 3px solid var(--amber); text-decoration: none; color: var(--text); }
 .secoes a:hover { filter: brightness(1.2); }
