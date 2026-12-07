@@ -31,19 +31,28 @@
     var s = soma(asset);
     if (s && $(somaId)) { $(somaId).textContent = asset.name + "  SHA-256 " + s; $(somaId).hidden = false; }
   }
-  if (cfg.releases) ["dl-android", "dl-pc", "b-baixar"].forEach(function (id) { if ($(id)) $(id).href = cfg.releases; });
+  // Computador: um único .exe (launcher) com link fixo, numa release própria de tag "launcher". Ele baixa e
+  // atualiza o jogo sozinho. O jogador não recebe mais zip.
+  var LAUNCHER = PREFIXO + "launcher/ProjectStrikeLauncher.exe";
+  var API_LAUNCHER = "https://api.github.com/repos/dhiogosb/project-strike-releases/releases/tags/launcher";
+  if (cfg.releases) ["dl-android", "b-baixar"].forEach(function (id) { if ($(id)) $(id).href = cfg.releases; });
   var pc = $("dl-pc");
-  if (pc) pc.addEventListener("click", function (e) { if (pc.getAttribute("aria-disabled") === "true") e.preventDefault(); });
+  if (pc) { pc.href = LAUNCHER; pc.removeAttribute("aria-disabled"); }
+  if ($("dl-pc-info")) $("dl-pc-info").textContent = "Windows · Instalador";
+  fetch(API_LAUNCHER, { headers: { Accept: "application/vnd.github+json" } })
+    .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+    .then(function (rel) {
+      var l = (Array.isArray(rel.assets) ? rel.assets : []).filter(function (x) { return seguro(x) && x.browser_download_url === LAUNCHER; })[0];
+      var s = soma(l);
+      if (s && $("dl-soma-zip")) { $("dl-soma-zip").textContent = l.name + "  SHA-256 " + s; $("dl-soma-zip").hidden = false; }
+    })
+    .catch(function () { /* o botão já aponta para o link fixo */ });
   fetch(API, { headers: { Accept: "application/vnd.github+json" } })
     .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
     .then(function (rel) {
       var assets = Array.isArray(rel.assets) ? rel.assets : [];
       var apk = escolhe(assets, ".apk");
-      var zip = escolhe(assets, ".zip", /windows|win|pc/i);
       liga("dl-android", "dl-android-info", apk, "Android · APK", "dl-soma-apk");
-      // Computador: prefere o instalador (-Setup.exe); sem ele, fica o zip.
-      var inst = escolhe(assets.filter(function (x) { return /-Setup\.exe$/i.test(x.name || ""); }), ".exe");
-      liga("dl-pc", "dl-pc-info", inst || zip, inst ? "Windows · Instalador" : "Windows · ZIP", "dl-soma-zip");
       if (apk && $("b-baixar")) $("b-baixar").href = apk.browser_download_url;
       var tag = typeof rel.tag_name === "string" && /^[A-Za-z0-9._-]{1,24}$/.test(rel.tag_name) ? rel.tag_name : "";
       var quando = rel.published_at ? new Date(rel.published_at) : null;
