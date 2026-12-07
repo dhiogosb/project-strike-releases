@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minhas estatísticas em Project Strike</title>
+<meta name="description" content="Suas partidas, seu K/D e seus números por personagem.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="liso">
+<nav class="menu" aria-label="Seções do site"><a class="menu-logo" href="/"><img src="/assets/logo.svg" alt="Project Strike" width="1400" height="520"></a><div class="menu-links"><a href="/">Início</a><a href="/historia">História</a><a href="/personagens">Personagens</a><a href="/skins">Skins</a><a href="/atualizacoes">Atualizações</a><a href="/estatisticas" aria-current="page">Minhas estatísticas</a></div></nav>
+<main class="pagina">
+  <header class="cab"><p class="olho">Só você vê esta página</p><h1>Minhas estatísticas</h1>
+  <p class="lide" id="est-quem">Conferindo sua conta.</p></header>
+  <p class="aviso" id="est-aviso" role="status"></p>
+  <section id="est-entrar" hidden><p>Entre na sua conta para ver seus números.</p><p class="acoes"><a class="botao principal" href="/#conta">Entrar ou criar conta</a></p></section>
+  <div id="est" hidden>
+    <section class="numeros" id="est-totais" aria-label="Totais"></section>
+    <section class="bloco"><h2>Por personagem</h2><p class="dim" id="est-pers-nota" hidden></p><div class="pers" id="est-pers"></div></section>
+    <section class="bloco"><h2>Últimas partidas</h2><div class="rolagem"><table class="partidas"><thead><tr><th>Quando</th><th>Resultado</th><th>Placar</th><th>Personagem</th><th>Abates</th><th>Mortes</th><th>Na cabeça</th></tr></thead><tbody id="est-recentes"></tbody></table></div></section>
+    <p class="dim">Contam só partidas online jogadas com a sua conta. Os números por personagem e de habilidades começam a ser gravados a partir da próxima versão do jogo; partidas antigas aparecem como "sem registro".</p>
+    <p><button type="button" class="link" id="est-sair">Sair desta conta</button></p>
+  </div>
+</main>
+<footer><a href="/termos">Termos de Uso</a> · <a href="/privacidade">Política de Privacidade</a><br>Versão de testes fechados.</footer>
+<script src="/assets/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+<script src="/assets/estatisticas.js"></script>
+</body>
+</html>
